@@ -1,0 +1,6 @@
+{
+  "name": "Korean Master – Korea Pastel World",
+  "description": "Mỗi ngày một chút tiếng Hàn – Mỗi ngày tiến gần hơn đến ước mơ! Ứng dụng học tiếng Hàn toàn diện từ Hangul đến TOPIK II với từ điển, flashcard thông minh, luyện nghe nói, quiz và thi thử TOPIK.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

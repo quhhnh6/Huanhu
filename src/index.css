@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-korean: "Noto Sans KR", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #FFFBF7;
+  --color-cream-soft: #FFF7F2;
+  --color-cocoa: #2E2429;
+  --color-plum-muted: #6E5E66;
+  --color-pastel-pink: #F7C7D8;
+  --color-pastel-pink-deep: #D94F7E;
+  --color-pastel-lavender: #DED4F8;
+  --color-pastel-lavender-deep: #6E52C4;
+  --color-pastel-mint: #C6EDE0;
+  --color-pastel-mint-deep: #268768;
+  --color-pastel-butter: #FBE9AC;
+  --color-pastel-butter-deep: #B27B16;
+  --color-pastel-sky: #D5E2FA;
+  --color-pastel-sky-deep: #3D5B9E;
+}
+
+:root,
+[data-home-theme="sakura"] {
+  --km-canvas: #FFFBF7;
+  --km-surface: #FFFFFF;
+  --km-surface-alt: #FFF7F2;
+  --km-border: #EFE6E2;
+  --km-text: #2E2429;
+  --km-text-muted: #6E5E66;
+  --km-accent: #D94F7E;
+  --km-accent-hover: #C23E6B;
+  --km-accent-soft: #FDF2F5;
+  --km-accent-border: #F5D0DC;
+  --km-accent-ink: #9D2B54;
+}
+
+[data-home-theme="lavender"] {
+  --km-canvas: #FAF8FF;
+  --km-surface: #FFFFFF;
+  --km-surface-alt: #F5F2FD;
+  --km-border: #E5DDF5;
+  --km-text: #272136;
+  --km-text-muted: #665B7A;
+  --km-accent: #6E52C4;
+  --km-accent-hover: #5B3FA8;
+  --km-accent-soft: #F5F2FD;
+  --km-accent-border: #DDD3F8;
+  --km-accent-ink: #5237A3;
+}
+
+[data-home-theme="mint"] {
+  --km-canvas: #F5FCF9;
+  --km-surface: #FFFFFF;
+  --km-surface-alt: #EFFAF6;
+  --km-border: #D2EBE2;
+  --km-text: #1B2C26;
+  --km-text-muted: #526B62;
+  --km-accent: #268768;
+  --km-accent-hover: #1D6E54;
+  --km-accent-soft: #EFFAF6;
+  --km-accent-border: #C3EBDD;
+  --km-accent-ink: #19624B;
+}
+
+[data-home-theme="butter"] {
+  --km-canvas: #FFFDF4;
+  --km-surface: #FFFFFF;
+  --km-surface-alt: #FEF9EB;
+  --km-border: #EFE4BE;
+  --km-text: #302819;
+  --km-text-muted: #70624A;
+  --km-accent: #C6891B;
+  --km-accent-hover: #A87212;
+  --km-accent-soft: #FEF9EB;
+  --km-accent-border: #F5E2A8;
+  --km-accent-ink: #8A5A10;
+}
+
+[data-home-theme="night"] {
+  --km-canvas: #18151C;
+  --km-surface: #231E29;
+  --km-surface-alt: #2C2634;
+  --km-border: #3B3246;
+  --km-text: #F7EFF4;
+  --km-text-muted: #C2B4C2;
+  --km-accent: #E86A92;
+  --km-accent-hover: #D94F7E;
+  --km-accent-soft: #382632;
+  --km-accent-border: #5E3A4E;
+  --km-accent-ink: #F9B9CE;
+}
+
+@layer base {
+  html {
+    background-color: var(--km-canvas);
+    color: var(--km-text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--km-canvas);
+    color: var(--km-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-korean {
+  font-family: var(--font-korean);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft 3D card flip for Smart Flashcards */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Reduced motion preference (OS or user setting) */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5D4DC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4BAC6;
+}
